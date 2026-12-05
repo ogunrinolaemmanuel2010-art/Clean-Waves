@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>CleanWaves</title>
+
+    <script>
+
+        const path = window.location.pathname;
+
+        const base = '/Clean-Waves/';
+
+        const route = path.replace(base, '');
+        window.location.replace(
+            base + '?redirect=' + encodeURIComponent('/' + route)
+        );</script>
+
+</head>
+
+<body></body>
+
+</html>
