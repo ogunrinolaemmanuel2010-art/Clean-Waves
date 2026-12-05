@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { Home } from './components/Home';
@@ -151,9 +151,9 @@ function AppContent() {
 function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <HashRouter basename='/Clean-Waves'>
         <AppContent />
-      </BrowserRouter>
+      </HashRouter>
     </AuthProvider>
   );
 }
