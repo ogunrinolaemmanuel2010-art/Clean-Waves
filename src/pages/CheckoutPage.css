@@ -1,0 +1,522 @@
+/* ==========================================================
+   CheckoutPage.css — Clean Waves
+   Palette: navy #070920 / surface #0d1030 / white accent
+   Fonts: Cormorant Garamond (headings), Montserrat (body)
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap");
+
+/* Fill the whole screen with navy so no white shows around the page */
+html:has(.dsp-checkout),
+html:has(.dsp-success),
+body:has(.dsp-checkout),
+body:has(.dsp-success) {
+  margin: 0;
+  background: #070920;
+}
+
+.dsp-checkout {
+  --dsp-bg: #070920;
+  --dsp-surface: #0d1030;
+  --dsp-surface-2: #141845;
+  --dsp-line: rgba(255, 255, 255, 0.12);
+  --dsp-line-strong: rgba(255, 255, 255, 0.28);
+  --dsp-text: #ffffff;
+  --dsp-muted: rgba(255, 255, 255, 0.66);
+  --dsp-green: #4ade80;
+  --dsp-red: #f87171;
+
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 115px clamp(16px, 4vw, 40px) 80px;
+  color: var(--dsp-text);
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  background: var(--dsp-bg);
+  box-shadow: 0 0 0 100vmax var(--dsp-bg);
+  clip-path: inset(0 -100vmax);
+}
+
+/* Stops double-tap zoom delay on buttons and fields; pinch-zoom still works */
+.dsp-checkout button,
+.dsp-checkout input,
+.dsp-checkout textarea,
+.dsp-checkout a {
+  touch-action: manipulation;
+}
+
+.dsp-checkout *,
+.dsp-checkout *::before,
+.dsp-checkout *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+.dsp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  margin-bottom: 24px;
+  background: none;
+  border: none;
+  color: var(--dsp-muted);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.dsp-back:hover {
+  color: var(--dsp-text);
+  transform: translateX(-3px);
+}
+
+.dsp-title {
+  margin: 0 0 8px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.dsp-subtitle {
+  margin: 0 0 32px;
+  max-width: 52ch;
+  color: var(--dsp-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* ---------- Layout ---------- */
+.dsp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.dsp-card {
+  background: var(--dsp-surface);
+  border: 1px solid var(--dsp-line);
+  padding: 26px;
+}
+
+.dsp-form {
+  display: grid;
+  gap: 18px;
+}
+
+.dsp-heading {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.dsp-heading--spaced {
+  margin-top: 10px;
+}
+
+/* ---------- Fields ---------- */
+.dsp-field {
+  display: grid;
+  gap: 7px;
+}
+.dsp-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.dsp-optional {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 400;
+}
+
+.dsp-input {
+  width: 100%;
+  padding: 13px 14px;
+  background: var(--dsp-bg);
+  border: 1px solid var(--dsp-line);
+  color: var(--dsp-text);
+  font-family: inherit;
+  font-size: 16px; /* 16px+ stops iOS Safari zooming in when an input is focused */
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.dsp-input::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+.dsp-input:hover {
+  border-color: var(--dsp-line-strong);
+}
+.dsp-input:focus {
+  outline: none;
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+.dsp-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dsp-error {
+  margin: 0;
+  padding: 12px 14px;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: var(--dsp-red);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* ---------- Payment method options ---------- */
+.dsp-methods {
+  display: grid;
+  gap: 12px;
+}
+
+.dsp-method {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 15px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--dsp-line);
+  color: var(--dsp-text);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.dsp-method:hover:not(:disabled) {
+  border-color: var(--dsp-line-strong);
+}
+.dsp-method:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.dsp-method.is-active {
+  border: 1.5px solid #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+.dsp-method--transfer.is-active {
+  border-color: var(--dsp-green);
+  background: rgba(74, 222, 128, 0.08);
+}
+.dsp-method__icon {
+  flex: none;
+  margin-top: 2px;
+}
+.dsp-method__icon--green {
+  color: var(--dsp-green);
+}
+.dsp-method strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.dsp-method span {
+  color: var(--dsp-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* ---------- Buttons (with loading state) ---------- */
+.dsp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 22px;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  color: var(--dsp-bg);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+}
+.dsp-btn:hover:not(:disabled) {
+  background: #e8ebff;
+}
+.dsp-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.dsp-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.dsp-btn--submit {
+  margin-top: 6px;
+}
+.dsp-btn--ghost {
+  background: transparent;
+  color: var(--dsp-text);
+  border-color: var(--dsp-line-strong);
+}
+.dsp-btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+.dsp-btn--auto {
+  width: auto;
+  min-width: 220px;
+}
+
+/* Loading: disabled look + spinner + animated sweep so clients see it working */
+.dsp-btn.is-loading,
+.dsp-btn:disabled {
+  cursor: not-allowed;
+}
+.dsp-btn.is-loading {
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.92;
+}
+.dsp-btn.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(7, 9, 32, 0.14) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: dsp-sweep 1.3s ease-in-out infinite;
+}
+
+.dsp-spinner {
+  --bar: var(--dsp-bg);
+  flex: none;
+  width: 20px;
+  height: 16px;
+  background:
+    linear-gradient(var(--bar) 0 0) 0 50% / 4px 100%,
+    linear-gradient(var(--bar) 0 0) 50% 50% / 4px 100%,
+    linear-gradient(var(--bar) 0 0) 100% 50% / 4px 100%;
+  background-repeat: no-repeat;
+  animation: dsp-bars 0.9s ease-in-out infinite alternate;
+}
+.dsp-btn--ghost .dsp-spinner {
+  --bar: #ffffff;
+}
+
+@keyframes dsp-bars {
+  0% {
+    background-size: 4px 100%, 4px 40%, 4px 70%;
+  }
+  50% {
+    background-size: 4px 40%, 4px 100%, 4px 40%;
+  }
+  100% {
+    background-size: 4px 70%, 4px 40%, 4px 100%;
+  }
+}
+@keyframes dsp-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ---------- Order summary ---------- */
+.dsp-summary {
+  position: sticky;
+  top: 100px;
+}
+.dsp-summary .dsp-heading {
+  margin-bottom: 18px;
+}
+
+.dsp-items {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.dsp-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dsp-item__main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.dsp-item__img {
+  flex: none;
+  width: 56px;
+  height: 66px;
+  object-fit: cover;
+  background: var(--dsp-surface-2);
+}
+.dsp-item__name {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.dsp-item__meta {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.78rem;
+}
+.dsp-item__price {
+  flex: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.dsp-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 6px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.dsp-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.dsp-note svg {
+  flex: none;
+}
+
+/* ---------- Empty state ---------- */
+.dsp-empty {
+  padding: 44px 24px;
+  text-align: center;
+  background: var(--dsp-surface);
+  border: 1px solid var(--dsp-line);
+}
+.dsp-empty p {
+  margin: 0 0 18px;
+  color: var(--dsp-muted);
+}
+
+/* ---------- Success screen ---------- */
+.dsp-success {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 130px 20px 80px;
+  text-align: center;
+  color: #ffffff;
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  background: #070920;
+  box-shadow: 0 0 0 100vmax #070920;
+  clip-path: inset(0 -100vmax);
+}
+.dsp-success__icon {
+  margin: 0 auto 16px;
+  color: #4ade80;
+}
+.dsp-success h1 {
+  margin: 0 0 10px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+.dsp-success__ref {
+  margin: 0 0 20px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.dsp-success__ref strong {
+  font-family: "Space Mono", ui-monospace, monospace;
+  color: #ffffff;
+}
+.dsp-success__text {
+  margin: 0 auto 28px;
+  max-width: 46ch;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.dsp-success__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.dsp-wa-receipt-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  background: rgba(37, 211, 102, 0.08);
+}
+
+.dsp-wa-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #25d366;
+  color: #05140a;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.dsp-wa-icon-link:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.dsp-wa-receipt-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .dsp-grid {
+    grid-template-columns: 1fr;
+  }
+  .dsp-summary {
+    position: static;
+    order: -1; /* summary first on mobile */
+  }
+}
+@media (max-width: 480px) {
+  .dsp-card {
+    padding: 20px 16px;
+  }
+  .dsp-btn--auto {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsp-spinner {
+    animation: none;
+  }
+  .dsp-btn.is-loading::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900&display=swap');
+  
+
+
+.landing a {
+  /* color: inherit; */
+  text-decoration: none;
+}
+
+.landing ul {
+  /* margin: 0; */
+  /* padding: 0; */
+  list-style: none;
+}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: 90px;
+  overflow: hidden;
+ background-image:
+    linear-gradient(
+      180deg,
+      rgba(0, 20, 35, 0.416),
+      rgba(0, 20, 35, 0.908)
+    ),
+    url("../assets/hero-image.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 70%;
+  /* max-width: 1280px; */
+  margin: auto;
+}
+
+.hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transform: rotate(-2deg);
+  margin-bottom: 20px;
+}
+
+.hero__pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: hero-pulse 1.8s ease-in-out infinite;
+}
+
+.hero__title {
+  font-family: "Bodoni Moda", serif;;
+  font-size: clamp(3.4rem, 9vw, 6.6rem);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: 0.01em;
+  text-transform: capitalize;
+  color: #ffffff;
+  text-shadow: 4px 4px 0 var(--cw-shade);
+  margin-bottom: 20px;
+}
+
+.hero__line {
+  display: block;
+}
+
+.hero__lead {
+  max-width: 50ch;
+  margin-bottom: 34px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ---------- Buttons ---------- */
+
+
+.landingbtn__solid {
+  background: #0c0e32;
+  color: #feffff;
+  box-shadow: 4px 5px 0 var(--cw-shade);
+  padding: 20px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.landingbtn__solid:hover {
+  /* transform: translate(2px, 3px); */
+  box-shadow: 2px 2px 0 var(--cw-shade);
+  background: #ffffff;
+  color: #0c0e32;
+  font-weight: 700;
+}
+
+.landingbtn__ghost {
+  background: transparent ;
+  padding: 20px;
+  border: 2px solid #0c0e32 ;
+  color: #ffffff;
+  transition: 0.3s;
+}
+
+.landingbtn__ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+
+.hero__visual {
+  position: relative;
+  justify-self: center;
+width: 100%;
+  max-width: 460px;
+  aspect-ratio: 560 / 680;
+  transition: transform 0.8s ease;
+}
+
+.hero__visual img {
+  transition: transform 0.6s ease;
+}
+
+.hero__image {
+  position: absolute;
+  inset: 6% -6% -6% 10%;
+  background: var(--st-image-bg);
+  border-radius: 24px;
+  transform: rotate(8deg);
+  transition: 0.8s;
+}
+
+.hero__image2 {
+  position: relative;
+  display: block;
+  object-fit: cover;
+  background: var(--st-yellow);
+  border-radius: 24px;
+  transition: 0.8s;
+}
+
+.hero__sticker {
+  position: absolute;
+  right: -14px;
+  bottom: 40px;
+  padding: 12px 18px;
+  background: #0c0e32 ;
+  color: #ffffff;
+  font: 400 1rem/1 "Bowlby One", Impact, sans-serif;
+  border-radius: 10px;
+  transform: rotate(-6deg);
+}
+
+.hero__visual:hover .hero__image {
+  transform: rotate(10.2deg);
+}
+
+.hero__visual:hover .hero__image2 {
+  transform: rotate(-2deg);
+}
+
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .drops__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .hero{
+    min-height: 75vh;
+  }
+  .hero__inner{
+    justify-content: center;
+    margin: auto;
+    width: 80%;
+    text-align: center;
+  }
+  .hero__actions{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  input,
+
+    textarea,
+
+    select {
+
+        font-size: 16px !important;
+
+    }
+}
+
+@media (max-width: 420px) {
+ .hero__inner{
+  margin-bottom: 30px;
+ }
+}
+
+
+/* @media (prefers-reduced-motion: reduce) {
+  .landing *,
+  .landing *::before,
+  .landing *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+} */

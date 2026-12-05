@@ -1,0 +1,220 @@
+/* ProductDetailPage.css — Clean Waves product detail page
+   Extracted from inline styles; visuals are unchanged. */
+
+.pdp {
+  --pdp-bg-card: #020c1c;
+  --pdp-ink: #ffffff;
+  --pdp-ink-dark: #09090b;
+  --pdp-line: rgba(255, 255, 255, 0.1);
+  --pdp-line-strong: rgba(255, 255, 255, 0.2);
+  --pdp-text-soft: rgba(255, 255, 255, 0.74);
+  --pdp-text-label: rgba(255, 255, 255, 0.7);
+  --pdp-text-faint: rgba(255, 255, 255, 0.6);
+
+  background: var(--pdp-bg-card);
+}
+
+/* ---------- Loading / not-found states ---------- */
+
+.pdp-state {
+  min-height: 75vh;
+  padding-top: 110px;
+}
+
+.pdp-state--loading {
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.pdp-state--empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.pdp-state__text {
+  color: var(--text-muted, #a1a1aa);
+}
+
+/* ---------- Page shell ---------- */
+
+.pdp {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 115px clamp(16px, 4vw, 40px) 72px;
+  color: var(--pdp-ink);
+}
+
+/* ---------- Back button ---------- */
+
+.pdp__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-bottom: 28px;
+  padding: 0;
+}
+
+/* ---------- Two-column layout ---------- */
+
+.pdp__layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(28px, 5vw, 56px);
+  align-items: start;
+}
+
+/* Left: image */
+
+.pdp__media {
+  background: var(--pdp-bg-card);
+  border: 1px solid var(--pdp-line);
+  /* border-radius: 14px; */
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.pdp__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Right: info */
+
+.pdp__info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pdp__category {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pdp-text-faint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.pdp__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.pdp__price {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.pdp__description {
+  margin: 0;
+  color: var(--pdp-text-soft);
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+/* ---------- Shared label (Select Size / Quantity) ---------- */
+
+.pdp__label {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pdp-text-label);
+}
+
+/* ---------- Size selector ---------- */
+
+.pdp__sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pdp__size {
+  min-width: 48px;
+  height: 44px;
+  padding: 0 14px;
+  /* border-radius: 8px; */
+  border: 1px solid var(--pdp-line-strong);
+  background: transparent;
+  color: var(--pdp-ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pdp__size.is-selected {
+  border-color: var(--pdp-ink);
+  background: var(--pdp-ink);
+  color: var(--pdp-ink-dark);
+}
+
+/* ---------- Quantity selector ---------- */
+
+.pdp__qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--pdp-line-strong);
+  /* border-radius: 8px; */
+  overflow: hidden;
+}
+
+.pdp__qty-btn {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  color: var(--pdp-ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.pdp__qty-value {
+  padding: 0 16px;
+  font-weight: 600;
+}
+
+/* ---------- Add to bag ---------- */
+
+.pdp__add {
+  margin-top: 8px;
+  width: 100%;
+  max-width: 360px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 24px;
+  /* border-radius: 999px; */
+  border: none;
+  background: var(--pdp-ink);
+  color: var(--pdp-ink-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ---------- Keyboard focus ---------- */
+
+.pdp__back:focus-visible,
+.pdp__size:focus-visible,
+.pdp__qty-btn:focus-visible,
+.pdp__add:focus-visible {
+  outline: 2px solid var(--pdp-ink);
+  outline-offset: 3px;
+}
