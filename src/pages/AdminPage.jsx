@@ -39,7 +39,8 @@ import { adminAuth, adminDb } from "../firebase/config";
 import "./AdminPage.css";
 
 const ALL_SIZES = ["S", "M", "L", "XL"];
-const ADMIN_EMAIL = "Clean.Waves@outlook.com";
+const ADMIN_EMAIL =
+  import.meta.env.VITE_ADMIN_EMAIL || "Clean.Waves@outlook.com";
 
 const STATUS_LABELS = {
   pending_transfer: "PENDING TRANSFER",
@@ -169,7 +170,6 @@ export default function AdminPage() {
   useEffect(() => {
     if (!isAdmin) return;
 
-    setOrdersLoading(true);
     const q = query(collection(adminDb, "orders"), orderBy("createdAt", "desc"));
     const unsubscribe = onSnapshot(
       q,

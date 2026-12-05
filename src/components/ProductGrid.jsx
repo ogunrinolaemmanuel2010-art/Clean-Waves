@@ -15,8 +15,12 @@ export default function ProductGrid({
   const { user } = useAuth();
   const [products, setProducts] = useState([]);
   const [selectedSizes, setSelectedSizes] = useState({});
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(navigator.onLine);
+  const [error, setError] = useState(
+    navigator.onLine
+      ? null
+      : "No internet connection. Connect to the internet, refresh this page, and try again."
+  );
   const [isOffline, setIsOffline] = useState(!navigator.onLine);
   const [retryCount, setRetryCount] = useState(0);
   const [addedId, setAddedId] = useState(null);
@@ -47,17 +51,7 @@ export default function ProductGrid({
   }, []);
 
   useEffect(() => {
-    if (!navigator.onLine) {
-      setIsOffline(true);
-      setError(
-        "No internet connection. Connect to the internet, refresh this page, and try again."
-      );
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
-    setError(null);
+    if (!navigator.onLine) return;
 
     const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
     const unsubscribe = onSnapshot(
@@ -146,6 +140,8 @@ export default function ProductGrid({
                 );
                 return;
               }
+              setLoading(true);
+              setError(null);
               setRetryCount((prev) => prev + 1);
             }}
           >

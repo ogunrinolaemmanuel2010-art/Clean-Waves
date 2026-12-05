@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, Search, UserRound, ShoppingBag, X, LogOut } from "lucide-react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
+import { Link } from "react-router-dom";
 import { auth } from "../firebase/config";
 import "./Navbar.css";
 
@@ -193,10 +194,10 @@ export const Navbar = ({ bagCount = 0, onOpenBag, onSearch, onOpenAuth }) => {
           ) : (
             <>
               <div className="brand">
-                <a href="/" className="navbar__brand" aria-label="Clean Waves home">
+                <Link to="/" className="navbar__brand" aria-label="Clean Waves home">
                   <img width={30} src="./brandLogo.png" alt="" />
                   <span className="navbar__wordmark">CLEAN WAVES</span>
-                </a>
+                </Link>
               </div>
 
               <ul className="navbar__menu">

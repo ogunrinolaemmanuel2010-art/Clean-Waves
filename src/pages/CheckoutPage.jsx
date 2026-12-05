@@ -187,7 +187,7 @@ export default function CheckoutPage({ cart = [], onClearCart }) {
 
     setProcessing(true);
     setStatusText("Opening Paystack...");
-    const reference = `CW-${Date.now()}`;
+    const reference = `CW-${crypto.randomUUID()}`;
     const customerEmail = user?.email || "customer@cleanwaves.store";
 
     const handler = window.PaystackPop.setup({
@@ -266,7 +266,7 @@ export default function CheckoutPage({ cart = [], onClearCart }) {
 
     setProcessing(true);
     setStatusText("Preparing WhatsApp order...");
-    const reference = `CW-WA-${Date.now()}`;
+    const reference = `CW-WA-${crypto.randomUUID()}`;
 
     try {
       await saveOrderToFirestore({
@@ -289,7 +289,7 @@ export default function CheckoutPage({ cart = [], onClearCart }) {
 
       const popup = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
       if (!popup) {
-        window.location.href = whatsappUrl;
+        window.location.assign(whatsappUrl);
       }
     } catch (err) {
       console.error("WhatsApp order error:", err);

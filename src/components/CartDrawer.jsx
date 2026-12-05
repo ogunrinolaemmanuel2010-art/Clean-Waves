@@ -12,9 +12,6 @@ export default function CartDrawer({
   onClearCart,
 }) {
   const [activeTab, setActiveTab] = useState("review"); // "review" | "coords"
-  const [couponInput, setCouponInput] = useState("");
-  const [discountRate, setDiscountRate] = useState(0);
-  const [couponStatus, setCouponStatus] = useState(null);
 
   const [customerName, setCustomerName] = useState("");
   const [deliveryPhone, setDeliveryPhone] = useState("");
@@ -49,14 +46,6 @@ export default function CartDrawer({
     return () => clearTimeout(navTimer.current);
   }, []);
 
-  // reset loading if the drawer is closed
-  useEffect(() => {
-    if (!isOpen) {
-      clearTimeout(navTimer.current);
-      setLoadingAction(null);
-    }
-  }, [isOpen]);
-
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e) => {
@@ -86,28 +75,7 @@ export default function CartDrawer({
     return sum + price * qty;
   }, 0);
 
-  const discountAmount = Math.round(subtotal * discountRate);
-  const estimatedPay = Math.max(0, subtotal - discountAmount);
-
-  function handleApplyCoupon(e) {
-    e.preventDefault();
-    const code = couponInput.trim().toUpperCase();
-    if (!code) return;
-
-    if (code === "CLEAN10" || code === "WORTHIT") {
-      setDiscountRate(0.1);
-      setCouponStatus({
-        type: "ok",
-        text: `Code ${code} applied — 10% off subtotal.`,
-      });
-    } else {
-      setDiscountRate(0);
-      setCouponStatus({
-        type: "err",
-        text: "Invalid code. Try CLEAN10 for 10% off.",
-      });
-    }
-  }
+  const estimatedPay = subtotal;
 
   function handlePrimaryAction() {
     if (activeTab === "review") {
@@ -322,13 +290,6 @@ export default function CartDrawer({
               <span>SUBTOTAL:</span>
               <span>₦{subtotal.toLocaleString()}</span>
             </div>
-
-            {discountAmount > 0 && (
-              <div className="cw-summary-row cw-summary-row--discount">
-                <span>DISCOUNT:</span>
-                <span>-₦{discountAmount.toLocaleString()}</span>
-              </div>
-            )}
 
             <div className="cw-summary-row cw-summary-row--total">
               <span>ESTIMATED PAY:</span>

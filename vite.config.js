@@ -2,7 +2,8 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: './Clean-Waves/'
-})
+  // Local Vite runs at /; the production site is hosted at /Clean-Waves/.
+  base: command === 'build' ? '/Clean-Waves/' : '/',
+}))

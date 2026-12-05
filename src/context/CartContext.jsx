@@ -31,6 +31,8 @@ export function CartProvider({ children }) {
   );
 }
 
+// Keeping this hook next to its provider avoids exporting context internals.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useCart() {
   const ctx = useContext(CartContext);
   if (!ctx) {

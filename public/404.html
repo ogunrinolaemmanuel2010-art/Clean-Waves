@@ -1,26 +1,17 @@
-<!DOCTYPE html>
-
-<html>
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <title>CleanWaves</title>
-
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clean Waves</title>
     <script>
-
-        const path = window.location.pathname;
-
-        const base = '/Clean-Waves/';
-
-        const route = path.replace(base, '');
-        window.location.replace(
-            base + '?redirect=' + encodeURIComponent('/' + route)
-        );</script>
-
-</head>
-
-<body></body>
-
+      const base = "/Clean-Waves/";
+      const path = window.location.pathname.startsWith(base)
+        ? window.location.pathname.slice(base.length)
+        : "";
+      const route = `/${path}${window.location.search}${window.location.hash}`;
+      window.location.replace(`${base}#${route}`);
+    </script>
+  </head>
+  <body></body>
 </html>

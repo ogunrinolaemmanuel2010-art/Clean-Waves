@@ -6,7 +6,7 @@ import { ArrowLeft, ShoppingBag, Check } from "lucide-react";
 import { auth, db } from "../firebase/config";
 import "../pages/ProductDetailPage.css";
 
-export default function ProductDetailPage({ onAddToCart, onRequireAuth, onOpenBag }) {
+export default function ProductDetailPage({ onAddToCart, onRequireAuth }) {
     const { id } = useParams();
     const navigate = useNavigate();
 

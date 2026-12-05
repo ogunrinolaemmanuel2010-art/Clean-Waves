@@ -151,7 +151,7 @@ function AppContent() {
 function App() {
   return (
     <AuthProvider>
-      <HashRouter basename='/Clean-Waves'>
+      <HashRouter>
         <AppContent />
       </HashRouter>
     </AuthProvider>
